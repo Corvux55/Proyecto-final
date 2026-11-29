@@ -20,4 +20,4 @@ HEADERS += \
     mainwindow.h \
     objeto.h
 
-QT += core gui widgets
+QT += core gui widgets multimedia

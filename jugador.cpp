@@ -50,7 +50,7 @@ void Jugador::moverse(float direccion){
 
 void Jugador::saltar(){
     if (enElSuelo && !estaAgachado){
-        velocidadY = -500.0f; // Impulso hacia arriba
+        velocidadY = -600.0f; // Impulso hacia arriba
         enElSuelo = false;
     }
 }

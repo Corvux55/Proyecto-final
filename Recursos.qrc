@@ -134,5 +134,13 @@
         <file>recursos_juego_transparentes/terreno_lodo.png</file>
         <file>recursos_juego_transparentes/ventana_salida.png</file>
         <file>recursos_juego_transparentes/zona_segura.png</file>
+        <file>recursos_juego_transparentes/saliente_piedra_larga_03.png</file>
+        <file>recursos_juego_transparentes/saliente_piedra_larga_02.png</file>
+        <file>recursos_juego_transparentes/plataforma_arco_piedra.png</file>
+    </qresource>
+    <qresource prefix="/">
+        <file>sonidos/agua.mp3</file>
+        <file>sonidos/Curious Toybox.mp3</file>
+        <file>sonidos/piedra.mp3</file>
     </qresource>
 </RCC>

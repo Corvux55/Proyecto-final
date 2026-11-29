@@ -1,7 +1,8 @@
 #include "enemigo.h"
 #include <cmath>
 #include <iostream>
-Enemigo::Enemigo(float x, float y):Entidad(x, y), estadoActual(PATRULLANDO), rangoVision(200.0f), radioEscucha(500.0f), contadorEngaños(0), indicePatrullaActual(0),tiempoInvestigacion(0.0f){
+Enemigo::Enemigo(float x, float y):Entidad(x, y), estadoActual(PATRULLANDO), rangoVision(200.0f), radioEscucha(200.0f), contadorEngaños(0), indicePatrullaActual(0),tiempoInvestigacion(0.0f),
+xRuido(0.0f), yRuido(0.0f), veRemy(false), tiempoSinVer(0.0f), chocaConCaja(false){
     // por donde va a vigilar
     puntosPatrulla.push_back({300.0f, 600.0f});
     puntosPatrulla.push_back({1000.0f, 600.0f});
@@ -19,8 +20,10 @@ void Enemigo::percibir(float xJugador, float yJugador, bool hayRuido, float xRui
     float dy = yJugador - posicionY;
     float distanciaJugador = std::sqrt(dx*dx + dy*dy);
 
-    if (!escondido && distanciaJugador < rangoVision){
-        estadoActual = PERSIGUIENDO;
+    veRemy = (!escondido && distanciaJugador < rangoVision);
+
+    // Si lo ve no hace falta seguir revisando el ruido
+    if (veRemy){
         return;
     }
     //si escucha investiga, sino no pasa nada
@@ -43,9 +46,23 @@ void Enemigo::percibir(float xJugador, float yJugador, bool hayRuido, float xRui
     estadoActual = PATRULLANDO;
 }
 
-void Enemigo::razonar(){
-    // En este diseño, la decisión se toma directamente en percibir()
-//a la final no se uso, es codigo muerto, si despues veo que agregarle lo hago, sino se borra
+void Enemigo::razonar(float dt){
+    if (veRemy){
+        estadoActual = PERSIGUIENDO;
+        tiempoSinVer = 0.0f;
+    } else if (estadoActual == PERSIGUIENDO){
+        tiempoSinVer += dt;
+        if (tiempoSinVer > 1.0f){ //1 segundo sin verlo
+            estadoActual = PATRULLANDO;
+            tiempoSinVer = 0.0f;
+        }
+    } else if (chocaConCaja){
+        //si choca con la caja cambiar de direccion
+        indicePatrullaActual = (indicePatrullaActual + 1) % puntosPatrulla.size();
+        chocaConCaja = false;
+    }
+    //el ruido se maje en percibir
+
 }
 
 void Enemigo::actuar(float dt, float xJugador, float yJugador){
@@ -133,4 +150,7 @@ void Enemigo::actualizarVision(float xJugador, float yJugador) {
     if (distancia < rangoVision){
         estadoActual = PERSIGUIENDO;
     }
+}
+void Enemigo::establecerChoqueCaja(bool choca){
+    chocaConCaja = choca;
 }

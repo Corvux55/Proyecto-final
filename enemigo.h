@@ -17,6 +17,9 @@ private:
     int contadorEngaños;
     float xRuido;
     float yRuido;
+    bool veRemy;
+    float tiempoSinVer;
+    bool chocaConCaja;
 
     std::vector<std::pair<float, float>> puntosPatrulla;
     int indicePatrullaActual;
@@ -28,9 +31,11 @@ public:
     void actualizarFisica(float dt) override;
 
     void percibir(float xJugador, float yJugador, bool hayRuido, float xRuido, float yRuido,bool escondido);
-    void razonar();
+    void razonar(float dt);
     void actuar(float dt, float xJugador, float yJugador);
     void aprender();
+    void establecerChoqueCaja(bool choca);
+    void actualizarPerdidaVision(float dt);
 
     Estado obtenerEstado() const;
     std::string obtenerEstadoComoTexto() const;
